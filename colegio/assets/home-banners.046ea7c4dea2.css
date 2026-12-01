@@ -1,0 +1,150 @@
+.home-banners {
+  --control-inset: clamp(0px, 0.8vw, 12px);
+  position: relative;
+}
+
+.home-banners .banner:not([hidden]) {
+  display: block;
+}
+
+/* Artes 2027: 2880x840 no computador, 2048x1716 no celular (padrão Técnico/Graduação). */
+.home-banners .banner {
+  aspect-ratio: 2880 / 840;
+  background: #6e0911;
+}
+
+.home-banners .banner--dependencia {
+  background: #0a1a40;
+}
+
+.home-banners .banner picture {
+  display: block;
+  height: 100%;
+}
+
+.home-banners .banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-banners .banner:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+  z-index: 1;
+}
+
+.home-banners__control {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.home-banners__previous {
+  inset-inline-start: var(--control-inset);
+}
+
+.home-banners__next {
+  inset-inline-end: var(--control-inset);
+}
+
+.home-banners__control:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.home-banners__control svg {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: clamp(4px, 0.6vw, 8px);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 42%);
+}
+
+.home-banners__control:is(:hover, :focus-visible) svg {
+  background: rgb(0 0 0 / 65%);
+}
+
+.home-banners__control:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+@media (max-width: 1023px) {
+  .home-banners .banner {
+    aspect-ratio: auto;
+  }
+
+  .home-banners .banner picture {
+    width: min(100%, 600px);
+    margin: 0 auto;
+    aspect-ratio: 2048 / 1716;
+  }
+
+  /* Setas juntas embaixo, como na Graduação. */
+  .home-banners__control {
+    top: auto;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    transform: none;
+  }
+
+  .home-banners__previous {
+    inset-inline-start: calc(50% - 41px);
+  }
+
+  .home-banners__next {
+    inset-inline-end: calc(50% - 41px);
+  }
+
+  .home-banners__control svg {
+    width: 17px;
+    height: 17px;
+    padding: 9px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    background: rgb(12 18 32 / 55%);
+  }
+}
+
+.home-form-mobile {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  /* Fundo na cor do banner ativo até o fim do formulário, como no Técnico. */
+  .home-form-mobile {
+    display: block;
+    padding: 12px 0 36px;
+    background: #6e0911;
+  }
+
+  main:has(.banner--dependencia:not([hidden])) .home-form-mobile {
+    background: #0a1a40;
+  }
+
+  .home-form-mobile .form-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 0;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 25%);
+  }
+
+  .home-form-mobile h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+}

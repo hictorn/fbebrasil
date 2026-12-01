@@ -129,7 +129,6 @@
     display: block;
     padding: 12px 0 36px;
     background: #6e0911;
-    transition: background-color .4s ease;
   }
 
   main:has(.banner--dependencia:not([hidden])) .home-form-mobile {
