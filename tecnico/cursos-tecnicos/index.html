@@ -171,7 +171,8 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 .course-meta{ display: flex; gap: 18px; margin: 18px 0 22px; font-size: 13px; color: var(--text-light); flex-wrap: wrap; }
 .course-meta span{ display: flex; align-items: center; gap: 6px; }
 .course-card .btn{ width: 100%; }
-.course-card .js-open-tab{ align-self: center; margin-top: 12px; padding: 6px 0; text-decoration: underline; }
+.course-card .link-matriz{ align-self: center; margin-top: 12px; padding: 10px 0; text-align: center; text-decoration: underline; }
+:is(#cursos, #detalhes-cursos, #tab-eletrotecnica, #tab-eletromecanica, #investimento, #investimento-eletromecanica){ scroll-margin-top: 110px; }
 
 /* ---------- Por que a FBE (features) ---------- */
 .features-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -181,34 +182,11 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 .feature-card h3{ font-size: 18px; margin-bottom: 8px; color: #fff; }
 .feature-card p{ font-size: 14px; color: rgba(255,255,255,0.7); margin: 0; }
 
-/* ---------- Tabs de cursos ---------- */
-.course-tabs{ display: flex; gap: 12px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
-.tab-btn{ background: var(--white); border: 2px solid var(--border); color: var(--navy); font-family: var(--font-display); font-weight: 600; font-size: 14px; padding: 12px 26px; border-radius: 30px; cursor: pointer; transition: all .25s ease; }
-.tab-btn.active{ background: var(--red); border-color: var(--red); color: #fff; }
-.tab-panel{ display: none; }
-.tab-panel.active{ display: block; }
-
-/* ---------- Matriz curricular ---------- */
-.matriz-module{ background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 18px; }
-.matriz-module h4{ font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--red); margin-bottom: 14px; }
-.matriz-list{ display: grid; gap: 10px; }
-.matriz-list li{ display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
-.matriz-list li:last-child{ border-bottom: none; padding-bottom: 0; }
-.matriz-list li b{ color: var(--navy); font-weight: 600; white-space: nowrap; }
-.saida-intermediaria{ margin: 8px 0 18px; background: #FFF7F3; border: 1px dashed var(--red); border-radius: var(--radius-sm); padding: 16px 20px; }
-.saida-intermediaria strong{ color: var(--red-dark); display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-.matriz-total{ text-align: center; font-family: var(--font-display); font-weight: 700; color: var(--navy); background: var(--bg); border-radius: var(--radius-sm); padding: 16px; margin-top: 8px; }
-
-/* ---------- Carga horária (stat-box) ---------- */
-.info-grid{ display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
-@media (max-width: 800px){ .info-grid{ grid-template-columns: 1fr; } }
-.stat-box{ background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius); padding: 28px; text-align: center; }
-.stat-box .big-number{ font-family: var(--font-display); font-size: clamp(32px, 6vw, 44px); font-weight: 700; color: #CAFF39; }
-.stat-box .label{ font-size: 13px; text-transform: uppercase; letter-spacing: .05em; opacity: .85; color: #fff; }
-
 /* ---------- Investimento ---------- */
 .invest-card{ background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--white); border-radius: var(--radius); margin-top: 32px; padding: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; scroll-margin-top: 100px; }
-.invest-card h4{ color: var(--white); margin-bottom: 8px; }
+.invest-card h2{ color: var(--white); margin-bottom: 8px; }
+.invest-acoes{ display: flex; flex-wrap: wrap; gap: 12px; }
+.invest-acoes .btn{ text-align: center; white-space: normal; }
 
 /* ---------- Accordion (FAQ) ---------- */
 .faq-item{ background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; padding: 0 22px; transition: box-shadow .2s ease, border-color .2s ease; }
@@ -241,19 +219,12 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 @media (max-width: 600px){
   .container{ padding-left: 22px; padding-right: 22px; }
   .main-nav{ padding: 8px 16px 16px; }
-  .invest-card, .feature-card, .course-card, .matriz-module{ padding: 22px; }
-  .course-tabs{ gap: 8px; }
-  .tab-btn{ flex: 1 1 auto; padding: 12px 16px; }
+  .invest-card, .feature-card, .course-card{ padding: 22px; }
   .site-footer{ padding: 48px 0 0; }
   .site-footer .container{ padding-left: 30px; padding-right: 30px; }
   .footer-grid{ grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-bottom: 32px; }
   .footer-col img{ height: 50px; }
   .footer-bottom{ flex-direction: column; gap: 6px; text-align: center; padding: 20px 0; }
-}
-@media (max-width: 480px){
-  .course-tabs{ flex-direction: column; }
-  .matriz-list li{ flex-direction: column; align-items: flex-start; gap: 2px; }
-  .matriz-list li b{ white-space: normal; }
 }
 </style>
 <link rel="stylesheet" href="/assets/fbe-mobile-navigation.7b1951be0bff.css">
@@ -279,8 +250,7 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
       <a href="/tecnico/">Início</a>
       <a href="#cursos">Nossos cursos</a>
       <a href="#por-que-fbe">Por que a FBE</a>
-      <a href="#detalhes-cursos">Detalhes</a>
-      <a href="#investimento" id="link-investimento">Investimento</a>
+      <a href="#investimento">Investimento</a>
       <a href="#faq">FAQ</a>
       <a href="/tecnico/blog/">Blog Técnico</a>
     </nav>
@@ -314,8 +284,8 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
       <p>Aulas de segunda a sexta, das 18h30 às 22h, com duração média de 13 meses e saída intermediária com qualificação profissional.</p>
     </div>
 
-    <div class="courses-grid">
-      <div class="course-card">
+    <div class="courses-grid" id="detalhes-cursos">
+      <div class="course-card" id="tab-eletrotecnica">
         <span class="tag">Curso Técnico</span>
         <h3>Eletrotécnica</h3>
         <p>Forma o profissional que trabalha com geração, transmissão e distribuição de energia elétrica, projetos e manutenção de sistemas elétricos.</p>
@@ -324,10 +294,10 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
           <span>📅 13 meses</span>
         </div>
         <a href="/tecnico/cursos-tecnicos/eletrotecnica/" class="btn btn-dark-outline">Conheça Eletrotécnica</a>
-        <a href="#detalhes-cursos" class="js-open-tab" data-tab="eletrotecnica" data-ga="clique_ver_matriz" data-ga-curso="Eletrotécnica">Ver matriz e investimento</a>
+        <a href="/tecnico/cursos-tecnicos/eletrotecnica/#matriz" class="link-matriz" data-ga="clique_ver_matriz" data-ga-curso="Eletrotécnica">Ver matriz curricular de Eletrotécnica</a>
       </div>
 
-      <div class="course-card">
+      <div class="course-card" id="tab-eletromecanica">
         <span class="tag">Curso Técnico</span>
         <h3>Eletromecânica</h3>
         <p>Une eletrotécnica e mecânica para formar o profissional apto a atuar em instalação, operação e manutenção de sistemas industriais.</p>
@@ -336,7 +306,7 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
           <span>📅 13 meses</span>
         </div>
         <a href="/tecnico/cursos-tecnicos/eletromecanica/" class="btn btn-dark-outline">Conheça Eletromecânica</a>
-        <a href="#detalhes-cursos" class="js-open-tab" data-tab="eletromecanica" data-ga="clique_ver_matriz" data-ga-curso="Eletromecânica">Ver matriz e investimento</a>
+        <a href="/tecnico/cursos-tecnicos/eletromecanica/#matriz" class="link-matriz" data-ga="clique_ver_matriz" data-ga-curso="Eletromecânica">Ver matriz curricular de Eletromecânica</a>
       </div>
     </div>
   </div>
@@ -369,165 +339,19 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
   </div>
 </section>
 
-<!-- DETALHES DOS CURSOS (TABS) -->
-<section id="detalhes-cursos" class="bg-white">
+<!-- INVESTIMENTO -->
+<section id="investimento" class="bg-white">
   <div class="container" style="max-width:900px">
-
-    <div class="section-head">
-      <span class="eyebrow eyebrow--centered">Detalhes</span>
-      <h2>Matriz curricular e investimento</h2>
-      <p>Escolha o curso abaixo para ver a grade completa, carga horária e valores.</p>
-    </div>
-
-    <div class="course-tabs">
-      <button class="tab-btn active" data-tab="eletrotecnica">Eletrotécnica</button>
-      <button class="tab-btn" data-tab="eletromecanica">Eletromecânica</button>
-    </div>
-
-    <!-- ELETROTÉCNICA -->
-    <div class="tab-panel active" id="tab-eletrotecnica">
-      <p style="font-size:16px">O <strong>Técnico em Eletrotécnica</strong> é o profissional que trabalha com geração, transmissão e distribuição de energia elétrica, participando também da elaboração e desenvolvimento de projetos. Ele pode atuar, ainda, em instalações, infraestrutura e manutenção do sistema elétrico.</p>
-      <p style="font-size:16px">A Resolução CFT nº 074/2019 disciplina e orienta as prerrogativas e atribuições dos Técnicos Industriais com habilitação em Eletrotécnica, inclusive quanto à competência em projetar e dirigir instalações com demanda de energia de até 800 KVA. Os Técnicos em Eletromecânica, Mecânica e Refrigeração e Ar Condicionado podem elaborar e executar o Plano de Manutenção, Operação e Controle (PMOC) de sistemas de climatização.</p>
-
-      <div class="info-grid" style="margin:32px 0">
-        <div class="stat-box" style="background:var(--navy)">
-          <div class="big-number">1.600h</div>
-          <div class="label">Carga horária total</div>
-        </div>
-        <div>
-          <h3 style="margin-bottom:8px">Carga Horária</h3>
-          <p style="color:var(--text-light); margin-bottom:8px">3 módulos de 400 horas cada, totalizando 1.200 horas de curso.</p>
-          <p style="color:var(--text-light)">O estágio é <strong style="color:var(--red-dark)">obrigatório</strong> (Lei nº 11.788/2008), com 400 horas de carga horária.</p>
-        </div>
+    <div class="invest-card">
+      <div>
+        <h2>Investimento da turma 2027.1</h2>
+        <p>Consulte a secretaria sobre valores e condições de matrícula em Eletrotécnica e Eletromecânica.</p>
       </div>
-
-      <h3>Matriz Curricular</h3>
-
-      <div class="matriz-module">
-        <h4>Módulo 1</h4>
-        <ul class="matriz-list">
-          <li>Eletrotécnica <b>68h</b></li>
-          <li>Leitura e produção de textos <b>34h</b></li>
-          <li>Organização e Normas <b>34h</b></li>
-          <li>Desenho Tecnológico <b>68h</b></li>
-          <li>Eletrônica Geral <b>68h</b></li>
-          <li>Instrumentação Industrial <b>68h</b></li>
-          <li>Projetos e Pesquisas I <b>60h</b></li>
-        </ul>
-      </div>
-
-      <div class="matriz-module">
-        <h4>Módulo 2</h4>
-        <ul class="matriz-list">
-          <li>Circuitos Monofásicos de Corrente Alternada <b>68h</b></li>
-          <li>Máquinas Elétricas I <b>68h</b></li>
-          <li>Medidas Elétricas <b>68h</b></li>
-          <li>Instalações Elétricas Prediais <b>68h</b></li>
-          <li>Conservação de Energia Elétrica <b>68h</b></li>
-          <li>Projetos e Pesquisas II <b>60h</b></li>
-        </ul>
-      </div>
-
-      <div class="saida-intermediaria">
-        <strong>Saída intermediária · Qualificação profissional</strong>
-        Instalador de Sistemas Elétricos Prediais
-      </div>
-
-      <div class="matriz-module">
-        <h4>Módulo 3</h4>
-        <ul class="matriz-list">
-          <li>Circuitos Trifásicos <b>68h</b></li>
-          <li>Máquinas Elétricas II <b>68h</b></li>
-          <li>Comandos e Proteção de Subestações <b>68h</b></li>
-          <li>Instalações Elétricas Industriais <b>68h</b></li>
-          <li>Controle e Automação Industrial <b>68h</b></li>
-          <li>Projetos e Pesquisas III <b>60h</b></li>
-        </ul>
-      </div>
-
-      <div class="matriz-total">TOTAL: 1.200 horas + 400h de estágio supervisionado</div>
-
-      <div class="invest-card" id="investimento">
-        <div>
-          <h4>Investimento da turma 2027.1</h4>
-          <p>Consulte a secretaria sobre valores e condições de matrícula.</p>
-        </div>
-        <a href="/tecnico/?interesse=eletrotecnica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletrotécnica">Inscreva-se</a>
+      <div class="invest-acoes">
+        <a href="/tecnico/?interesse=eletrotecnica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletrotécnica">Inscreva-se em Eletrotécnica</a>
+        <a id="investimento-eletromecanica" href="/tecnico/?interesse=eletromecanica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletromecânica">Inscreva-se em Eletromecânica</a>
       </div>
     </div>
-
-    <!-- ELETROMECÂNICA -->
-    <div class="tab-panel" id="tab-eletromecanica">
-      <p style="font-size:16px">O <strong>Técnico em Eletromecânica</strong> é o profissional que une conhecimentos de eletrotécnica e mecânica, atuando na instalação, operação, manutenção e automação de sistemas e equipamentos industriais. Ele pode trabalhar com processos de usinagem, comandos elétricos, hidráulica, pneumática e controle de máquinas.</p>
-      <p style="font-size:16px">Conforme a Resolução CFT nº 074/2019, o profissional em Eletromecânica pode elaborar e executar o Plano de Manutenção, Operação e Controle (PMOC) de sistemas de climatização de ambientes, além de atuar em instalações elétricas industriais e prediais.</p>
-
-      <div class="info-grid" style="margin:32px 0">
-        <div class="stat-box" style="background:var(--navy)">
-          <div class="big-number">1.600h</div>
-          <div class="label">Carga horária total</div>
-        </div>
-        <div>
-          <h3 style="margin-bottom:8px">Carga Horária</h3>
-          <p style="color:var(--text-light); margin-bottom:8px">3 módulos de 400 horas cada, totalizando 1.200 horas de curso.</p>
-          <p style="color:var(--text-light)">O estágio é <strong style="color:var(--red-dark)">obrigatório</strong> (Lei nº 11.788/2008), com 400 horas de carga horária.</p>
-        </div>
-      </div>
-
-      <h3>Matriz Curricular</h3>
-
-      <div class="matriz-module">
-        <h4>Módulo 1</h4>
-        <ul class="matriz-list">
-          <li>Eletrotécnica <b>68h</b></li>
-          <li>Leitura e produção de textos <b>34h</b></li>
-          <li>Tecnologia Mecânica <b>68h</b></li>
-          <li>Organização e Normas <b>34h</b></li>
-          <li>Processos de Usinagem <b>68h</b></li>
-          <li>Desenho Tecnológico <b>68h</b></li>
-          <li>Projetos e Pesquisas I <b>60h</b></li>
-        </ul>
-      </div>
-
-      <div class="matriz-module">
-        <h4>Módulo 2</h4>
-        <ul class="matriz-list">
-          <li>Instalações Elétricas Prediais <b>68h</b></li>
-          <li>Métodos e Processos de Produção I <b>68h</b></li>
-          <li>Hidráulica <b>68h</b></li>
-          <li>Manutenção Mecânica <b>68h</b></li>
-          <li>Máquinas Elétricas <b>68h</b></li>
-          <li>Projetos e Pesquisas II <b>60h</b></li>
-        </ul>
-      </div>
-
-      <div class="saida-intermediaria">
-        <strong>Saída intermediária · Qualificação profissional</strong>
-        Operador Eletromecânico
-      </div>
-
-      <div class="matriz-module">
-        <h4>Módulo 3</h4>
-        <ul class="matriz-list">
-          <li>Comando Numérico Computadorizado <b>68h</b></li>
-          <li>Métodos e Processos de Produção II <b>68h</b></li>
-          <li>Pneumática <b>68h</b></li>
-          <li>Instalações Elétricas Industriais <b>68h</b></li>
-          <li>Controle e Automação Industrial <b>68h</b></li>
-          <li>Projetos e Pesquisas III <b>60h</b></li>
-        </ul>
-      </div>
-
-      <div class="matriz-total">TOTAL: 1.200 horas + 400h de estágio supervisionado</div>
-
-      <div class="invest-card" id="investimento-eletromecanica">
-        <div>
-          <h4>Investimento da turma 2027.1</h4>
-          <p>Consulte a secretaria sobre valores e condições de matrícula.</p>
-        </div>
-        <a href="/tecnico/?interesse=eletromecanica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletromecânica">Inscreva-se</a>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -677,23 +501,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Tabs de cursos (Eletrotécnica / Eletromecânica)
-  const courseTabs = document.querySelectorAll('.tab-btn');
-  const investmentLink = document.getElementById('link-investimento');
-  function openTab(tabName) {
-    courseTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
-    investmentLink.href = tabName === 'eletromecanica' ? '#investimento-eletromecanica' : '#investimento';
+  // Encaminha os links antigos da matriz de um curso para sua nova página.
+  const legacyParams = new URLSearchParams(location.search);
+  const courseFromLink = legacyParams.get('curso');
+  if (location.hash === '#detalhes-cursos' && ['eletrotecnica', 'eletromecanica'].includes(courseFromLink)) {
+    const destination = new URL('/tecnico/cursos-tecnicos/' + courseFromLink + '/#matriz', location.origin);
+    legacyParams.delete('curso');
+    destination.search = legacyParams.toString();
+    location.replace(destination);
   }
-  courseTabs.forEach(btn => {
-    btn.addEventListener('click', () => openTab(btn.dataset.tab));
-  });
-  const courseFromLink = new URLSearchParams(location.search).get('curso');
-  if (location.hash === '#investimento-eletromecanica') openTab('eletromecanica');
-  else if (Array.from(courseTabs).some(btn => btn.dataset.tab === courseFromLink)) openTab(courseFromLink);
-  document.querySelectorAll('.js-open-tab').forEach(link => {
-    link.addEventListener('click', () => openTab(link.dataset.tab));
-  });
 
   // GA events para links com data-ga
   document.querySelectorAll('[data-ga]').forEach(el => {
