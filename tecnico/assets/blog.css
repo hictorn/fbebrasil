@@ -4,7 +4,6 @@
 .tecnico-blog .blog-feature-image img { max-height: 440px; object-position: center 45%; }
 .tecnico-blog .blog-article-cover { object-position: center 45%; }
 .tecnico-blog .blog-card-image img { max-height: 290px; }
-.tecnico-blog .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tecnico-blog :is(#destaque, .blog-card) { scroll-margin-top: 110px; }
 .tecnico-blog .blog-prose h3 { margin: 24px 0 10px; font-size: 18px; }
 .tecnico-blog .blog-table-scroll {
@@ -38,7 +37,7 @@
 .tecnico-blog .footer-col h2 { color: white; font-size: 16px; }
 .tecnico-blog .footer-col img { width: auto; max-height: 54px; background: white; border-radius: 6px; padding: 5px; }
 @media (max-width: 600px) {
-  .tecnico-blog .blog-grid, .tecnico-blog .footer-grid { grid-template-columns: 1fr; }
+  .tecnico-blog .footer-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.tecnico-blog) { scroll-behavior: auto; }
