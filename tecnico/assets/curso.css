@@ -165,6 +165,10 @@
   line-height: 1.45;
 }
 
+.curso-faq summary { list-style: none; }
+.curso-faq summary::-webkit-details-marker { display: none; }
+.curso-faq summary::marker { content: ""; }
+
 .tecnico-curso .curso-faq p { margin: 0; padding: 0 18px 16px; }
 .tecnico-curso .curso-faq p a { color: var(--red-hover); text-decoration: underline; text-underline-offset: 3px; }
 .tecnico-curso .curso-relacionado { margin-top: 28px; }
