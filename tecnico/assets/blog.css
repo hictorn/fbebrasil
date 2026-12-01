@@ -4,6 +4,28 @@
 .tecnico-blog .blog-feature-image img { max-height: 440px; object-position: center 45%; }
 .tecnico-blog .blog-article-cover { object-position: center 45%; }
 .tecnico-blog .blog-card-image img { max-height: 290px; }
+.tecnico-blog .blog-card-image img[src$="/tecnico-em-eletrotecnica.jpg"] { object-position: center 29%; }
+.tecnico-blog .blog-card-image img[src$="/tecnico-em-eletromecanica.jpg"] { object-position: center 14%; }
+.tecnico-blog .blog-article-illustration {
+  margin: 0;
+  padding-block: 16px;
+  border-radius: 14px;
+  background: #f7f8fb;
+}
+.tecnico-blog .blog-article-illustration .blog-article-cover {
+  width: auto;
+  aspect-ratio: auto;
+  max-height: 540px;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.tecnico-blog .blog-article-illustration figcaption {
+  padding: 12px 16px 0;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 13px;
+}
 .tecnico-blog :is(#destaque, .blog-card) { scroll-margin-top: 110px; }
 .tecnico-blog .blog-prose h3 { margin: 24px 0 10px; font-size: 18px; }
 .tecnico-blog .blog-table-scroll {
