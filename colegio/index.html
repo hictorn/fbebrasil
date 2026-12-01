@@ -38,7 +38,7 @@
   (function(){emailjs.init({publicKey:"qRBryErY3jpIZQthO"});})();
 </script>
 <link rel="stylesheet" href="/assets/fbe-mobile-navigation.7b1951be0bff.css">
-<link rel="stylesheet" href="/colegio/assets/home-banners.9e7a29181334.css">
+<link rel="stylesheet" href="/colegio/assets/home-banners.761a67b92322.css">
 <script src="/colegio/assets/home-banners.ce50f86f7308.js" defer></script>
 </head>
 <body data-page="home">
@@ -90,11 +90,17 @@
 <!-- ═══ BANNERS DA HOME ═══ -->
 <section class="home-banners" aria-label="Destaques do Colégio FBE">
   <div id="home-banner-slides">
-    <a class="banner" href="/colegio/admissao/">
-      <img src="/colegio/banner-matriculas-2027.jpg" width="2048" height="853" alt="Matrículas abertas 2027 no Colégio FBE. Agende sua visita." fetchpriority="high">
+    <a class="banner banner--matriculas" href="/colegio/admissao/">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="/colegio/banner-matriculas-2027-mobile.webp">
+        <img src="/colegio/banner-matriculas-2027-desktop.webp" srcset="/colegio/banner-matriculas-2027-desktop.webp 2880w, /colegio/banner-matriculas-2027-desktop-2x.webp 5760w" sizes="100vw" width="2880" height="840" alt="Matrículas abertas 2027 no Colégio FBE. Agende sua visita." fetchpriority="high">
+      </picture>
     </a>
     <a class="banner banner--dependencia" href="/colegio/dependencia/" hidden>
-      <img src="/colegio/banner-dependencia-2027.png" width="2048" height="853" alt="Programa de Dependência. O orgulho de ver seu filho seguir em frente. Conheça o programa.">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="/colegio/banner-dependencia-2027-mobile.webp">
+        <img src="/colegio/banner-dependencia-2027-desktop.webp" srcset="/colegio/banner-dependencia-2027-desktop.webp 2880w, /colegio/banner-dependencia-2027-desktop-2x.webp 5760w" sizes="100vw" width="2880" height="840" alt="Programa de Dependência. O orgulho de ver seu filho seguir em frente. Conheça o programa." loading="lazy">
+      </picture>
     </a>
   </div>
   <button class="home-banners__control home-banners__previous" type="button" aria-label="Banner anterior" aria-controls="home-banner-slides" hidden>
@@ -107,6 +113,25 @@
       <path d="m9 6 6 6-6 6"/>
     </svg>
   </button>
+</section>
+
+<!-- ═══ FORMULÁRIO NO TOPO, SÓ NO CELULAR (mesmo formulário do Contato) ═══ -->
+<section class="home-form-mobile" aria-labelledby="home-form-mobile-title">
+  <div class="container">
+    <div class="form-card">
+      <h2 id="home-form-mobile-title">Informações e Matrículas</h2>
+        <form id="contatoFormMobile">
+          <div class="form-row"><label>Nome Completo *</label><input type="text" name="nome" required placeholder="Seu nome"></div>
+          <div class="form-row"><label>Telefone / WhatsApp *</label><input type="tel" name="phone" required placeholder="(71) 99999-9999"></div>
+          <div class="form-row"><label>E-mail *</label><input type="email" name="email" required placeholder="seuemail@exemplo.com"></div>
+          <div class="form-row"><label>Interesse</label><select name="segmento"><option value="">Selecione</option><option>Ensino Fundamental II</option><option>Ensino Médio</option><option>Programa de Dependência</option></select></div>
+          <div class="form-row"><label>Mensagem</label><textarea name="mensagem" placeholder="Sua mensagem"></textarea></div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:var(--text-light);margin-top:10px;cursor:pointer;line-height:1.4"><input type="checkbox" name="autorizacao" value="Sim" required style="margin-top:2px;flex-shrink:0">Autorizo o Colégio FBE a utilizar meus dados para contato.</label>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px">Enviar</button>
+          <div class="form-success">✅ Mensagem enviada! Entraremos em contato.</div>
+        </form>
+    </div>
+  </div>
 </section>
 
 <!-- ═══ SEJA FBE ═══ -->
@@ -363,7 +388,7 @@
           <div class="form-row"><label>Nome Completo *</label><input type="text" name="nome" required placeholder="Seu nome"></div>
           <div class="form-row"><label>Telefone / WhatsApp *</label><input type="tel" name="phone" required placeholder="(71) 99999-9999"></div>
           <div class="form-row"><label>E-mail *</label><input type="email" name="email" required placeholder="seuemail@exemplo.com"></div>
-          <div class="form-row"><label>Segmento de interesse</label><select name="segmento"><option value="">Selecione</option><option>Ensino Fundamental II</option><option>Ensino Médio</option></select></div>
+          <div class="form-row"><label>Interesse</label><select name="segmento"><option value="">Selecione</option><option>Ensino Fundamental II</option><option>Ensino Médio</option><option>Programa de Dependência</option></select></div>
           <div class="form-row"><label>Mensagem</label><textarea name="mensagem" placeholder="Sua mensagem"></textarea></div>
           <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:var(--text-light);margin-top:10px;cursor:pointer;line-height:1.4"><input type="checkbox" name="autorizacao" value="Sim" required style="margin-top:2px;flex-shrink:0">Autorizo o Colégio FBE a utilizar meus dados para contato.</label>
           <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px">Enviar</button>
@@ -500,7 +525,7 @@
 <a href="https://api.whatsapp.com/send?phone=557141010266&amp;text=Ol%C3%A1%21%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20matr%C3%ADculas%202027." target="_blank" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.75.46 3.46 1.33 4.98L2 22l5.18-1.36A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.06a8.02 8.02 0 01-4.62-1.27l-.33-.2-3.08.81.82-3-.22-.34A8.05 8.05 0 013.94 12c0-4.44 3.62-8.06 8.06-8.06s8.06 3.62 8.06 8.06-3.62 8.06-8.06 8.06z"/><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97s-.47-.15-.67.15-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52s-.67-1.61-.92-2.2c-.24-.58-.49-.5-.67-.51-.17 0-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41s-.27-.2-.57-.35z"/></svg></a>
 
 <script src="/colegio/assets/tracking.4a175a8fa601.js" defer></script>
-<script src="/colegio/assets/site.b354794227b2.js" defer></script>
+<script src="/colegio/assets/site.6558ebcad45d.js" defer></script>
 
 <script src="/assets/fbe-mobile-navigation.01419eed2a54.js"></script>
 
