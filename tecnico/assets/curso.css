@@ -106,6 +106,7 @@
 }
 
 .matriz-qualificacao strong { display: block; color: var(--navy); }
+.tecnico-curso .curso-faq { margin-top: clamp(40px, 5vw, 48px); }
 .curso-faq h3 { margin: 24px 0 10px; font-size: 17px; }
 
 .curso-faq details {
@@ -129,10 +130,6 @@
 .tecnico-curso .curso-faq p a { color: var(--red-hover); text-decoration: underline; text-underline-offset: 3px; }
 .tecnico-curso .curso-relacionado { margin-top: 28px; }
 
-.tecnico-curso .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
-.tecnico-curso .footer-col h2 { color: var(--white); font-size: 16px; }
-.tecnico-curso .footer-col img { width: auto; max-height: 54px; background: white; border-radius: 6px; padding: 5px; }
-
 @media (max-width: 900px) {
   .tecnico-curso .course-sidebar,
   .tecnico-curso .course-content { grid-area: auto; }
@@ -141,14 +138,6 @@
 
 @media (max-width: 860px) {
   .tecnico-curso .main-nav .curso-nav-inscricao { display: block; }
-}
-
-@media (max-width: 768px) {
-  .tecnico-curso .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 400px) {
-  .tecnico-curso .footer-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
