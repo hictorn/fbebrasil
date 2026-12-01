@@ -110,15 +110,18 @@
 
 .curso-valores {
   padding: clamp(18px, 4vw, 32px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--navy);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  color: var(--white);
   text-align: center;
 }
 
+.curso-valores p { color: #e4e9f5; }
+
 .curso-valores .curso-preco {
   margin-bottom: 6px;
-  color: var(--navy);
+  color: var(--white);
   font-size: clamp(24px, 4vw, 32px);
   line-height: 1.25;
 }
@@ -135,12 +138,13 @@
   flex: 1 1 150px;
   padding: 10px;
   border-radius: 6px;
-  background: #f7f8fb;
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.curso-valores dt { font-size: 14px; }
-.curso-valores dd { margin: 2px 0 0; color: var(--navy); font-weight: 700; }
+.curso-valores dt { color: #e4e9f5; font-size: 14px; }
+.curso-valores dd { margin: 2px 0 0; color: var(--white); font-weight: 700; }
 .curso-valores .btn { white-space: normal; }
+.tecnico-curso .curso-valores .btn:focus-visible { outline-color: var(--white); }
 
 .curso-faq h3 { margin: 24px 0 10px; font-size: 17px; }
 
