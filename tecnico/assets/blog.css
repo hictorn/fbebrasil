@@ -30,33 +30,6 @@
 }
 .tecnico-blog :is(#destaque, .blog-card) { scroll-margin-top: 110px; }
 .tecnico-blog .blog-prose h3 { margin: 24px 0 10px; font-size: 18px; }
-.tecnico-blog .blog-table-scroll {
-  overflow-x: auto;
-  margin: 28px 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-.tecnico-blog .blog-table-scroll table {
-  width: 100%;
-  min-width: 520px;
-  border-collapse: collapse;
-  font-size: 14px;
-  line-height: 1.65;
-}
-.tecnico-blog .blog-table-scroll caption {
-  padding: 12px 16px;
-  text-align: left;
-  font-weight: 600;
-  color: var(--navy);
-}
-.tecnico-blog .blog-table-scroll :is(th, td) {
-  padding: 10px 14px;
-  border-top: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-.tecnico-blog .blog-table-scroll thead { background: var(--navy); color: var(--white); }
-.tecnico-blog .blog-table-scroll tbody th { background: #f7f8fb; }
 .tecnico-blog .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; padding-bottom: 40px; }
 .tecnico-blog .footer-col h2 { color: white; font-size: 16px; }
 .tecnico-blog .footer-col img { width: auto; max-height: 54px; background: white; border-radius: 6px; padding: 5px; }
