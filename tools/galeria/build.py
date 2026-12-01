@@ -173,7 +173,9 @@ def build():
         '/tecnico/cursos-tecnicos/eletrotecnica/',
         '/tecnico/cursos-tecnicos/eletromecanica/',
     ]
-    for route in technical + [GALLERY] + [GALLERY + a['slug'] + '/' for a in albums]:
+    blog = sorted('/' + page.parent.relative_to(ROOT).as_posix() + '/'
+                  for page in (ROOT / 'tecnico/blog').rglob('index.html'))
+    for route in technical + blog + [GALLERY] + [GALLERY + a['slug'] + '/' for a in albums]:
         url = ET.SubElement(sitemap, f'{{{ns}}}url')
         ET.SubElement(url, f'{{{ns}}}loc').text = BASE + route
     ET.indent(sitemap, space='  ')
