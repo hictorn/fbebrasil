@@ -61,8 +61,8 @@
 .tecnico-blog .footer-col h2 { color: white; font-size: 16px; }
 .tecnico-blog .footer-col img { width: auto; max-height: 54px; background: white; border-radius: 6px; padding: 5px; }
 @media (max-width: 600px) {
-  .tecnico-blog .blog-article-opening { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .tecnico-blog .blog-article-illustration { width: min(140px, 100%); margin-inline: auto; }
+  .tecnico-blog .blog-article-opening { display: block; }
+  .tecnico-blog .blog-article-illustration { display: none; }
   .tecnico-blog .footer-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
