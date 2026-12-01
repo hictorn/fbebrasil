@@ -167,7 +167,13 @@ def build():
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)
     sitemap = ET.Element(f'{{{ns}}}urlset')
-    for route in ['/tecnico/', GALLERY] + [GALLERY + a['slug'] + '/' for a in albums]:
+    technical = [
+        '/tecnico/',
+        '/tecnico/cursos-tecnicos/',
+        '/tecnico/cursos-tecnicos/eletrotecnica/',
+        '/tecnico/cursos-tecnicos/eletromecanica/',
+    ]
+    for route in technical + [GALLERY] + [GALLERY + a['slug'] + '/' for a in albums]:
         url = ET.SubElement(sitemap, f'{{{ns}}}url')
         ET.SubElement(url, f'{{{ns}}}loc').text = BASE + route
     ET.indent(sitemap, space='  ')
