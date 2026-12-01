@@ -183,9 +183,9 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 .feature-card p{ font-size: 14px; color: rgba(255,255,255,0.7); margin: 0; }
 
 /* ---------- Investimento ---------- */
-.invest-card{ background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--white); border-radius: var(--radius); margin-top: 32px; padding: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; scroll-margin-top: 100px; }
+.invest-card{ background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--white); border-radius: var(--radius); margin-top: 32px; padding: 36px; display: grid; gap: 20px; text-align: center; scroll-margin-top: 100px; }
 .invest-card h2{ color: var(--white); margin-bottom: 8px; }
-.invest-acoes{ display: flex; flex-wrap: wrap; gap: 12px; }
+.invest-acoes{ display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .invest-acoes .btn{ text-align: center; white-space: normal; }
 
 /* ---------- Accordion (FAQ) ---------- */
@@ -345,11 +345,11 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
     <div class="invest-card">
       <div>
         <h2>Investimento da turma 2027.1</h2>
-        <p>Consulte a secretaria sobre valores e condições de matrícula em Eletrotécnica e Eletromecânica.</p>
+        <p>Veja os valores e as condições de matrícula na página de cada curso.</p>
       </div>
       <div class="invest-acoes">
-        <a href="/tecnico/?interesse=eletrotecnica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletrotécnica">Inscreva-se em Eletrotécnica</a>
-        <a id="investimento-eletromecanica" href="/tecnico/?interesse=eletromecanica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletromecânica">Inscreva-se em Eletromecânica</a>
+        <a href="/tecnico/cursos-tecnicos/eletrotecnica/#investimento" class="btn btn-primary" data-ga="clique_ver_investimento" data-ga-curso="Eletrotécnica">Ver valores de Eletrotécnica</a>
+        <a id="investimento-eletromecanica" href="/tecnico/cursos-tecnicos/eletromecanica/#investimento" class="btn btn-primary" data-ga="clique_ver_investimento" data-ga-curso="Eletromecânica">Ver valores de Eletromecânica</a>
       </div>
     </div>
   </div>

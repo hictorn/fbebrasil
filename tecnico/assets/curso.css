@@ -12,7 +12,7 @@
   outline-color: var(--navy);
 }
 
-.tecnico-curso :is(#main, #matriz, #faq) { scroll-margin-top: 105px; }
+.tecnico-curso :is(#main, #matriz, #investimento, #faq) { scroll-margin-top: 105px; }
 
 .tecnico-curso .skip-link {
   position: fixed;
@@ -106,6 +106,46 @@
 }
 
 .matriz-qualificacao strong { display: block; color: var(--navy); }
+.tecnico-curso :is(.curso-investimento, .curso-faq) { margin-top: clamp(40px, 5vw, 48px); }
+
+.curso-valores {
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  color: var(--white);
+  text-align: center;
+}
+
+.curso-valores p { color: #e4e9f5; }
+
+.curso-valores .curso-preco {
+  margin-bottom: 6px;
+  color: var(--white);
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.25;
+}
+
+.curso-valores dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.curso-valores dl div {
+  flex: 1 1 150px;
+  padding: 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.curso-valores dt { color: #e4e9f5; font-size: 14px; }
+.curso-valores dd { margin: 2px 0 0; color: var(--white); font-weight: 700; }
+.curso-valores .btn { white-space: normal; }
+.tecnico-curso .curso-valores .btn:focus-visible { outline-color: var(--white); }
+
 .curso-faq h3 { margin: 24px 0 10px; font-size: 17px; }
 
 .curso-faq details {
@@ -125,13 +165,13 @@
   line-height: 1.45;
 }
 
+.curso-faq summary { list-style: none; }
+.curso-faq summary::-webkit-details-marker { display: none; }
+.curso-faq summary::marker { content: ""; }
+
 .tecnico-curso .curso-faq p { margin: 0; padding: 0 18px 16px; }
 .tecnico-curso .curso-faq p a { color: var(--red-hover); text-decoration: underline; text-underline-offset: 3px; }
 .tecnico-curso .curso-relacionado { margin-top: 28px; }
-
-.tecnico-curso .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
-.tecnico-curso .footer-col h2 { color: var(--white); font-size: 16px; }
-.tecnico-curso .footer-col img { width: auto; max-height: 54px; background: white; border-radius: 6px; padding: 5px; }
 
 @media (max-width: 900px) {
   .tecnico-curso .course-sidebar,
@@ -143,15 +183,35 @@
   .tecnico-curso .main-nav .curso-nav-inscricao { display: block; }
 }
 
-@media (max-width: 768px) {
-  .tecnico-curso .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 400px) {
-  .tecnico-curso .footer-grid { grid-template-columns: 1fr; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html:has(.tecnico-curso) { scroll-behavior: auto; }
   .tecnico-curso *, .tecnico-curso *::before, .tecnico-curso *::after { transition-duration: 0s; }
 }
+
+.curso-whatsapp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin: 28px 0;
+  padding: 18px 22px;
+  border-radius: var(--radius-sm);
+  background: #0a7d59;
+  color: var(--white);
+}
+
+.curso-whatsapp p { flex: 1 1 260px; margin: 0; color: var(--white); }
+
+.curso-whatsapp-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: var(--white);
+  color: #0a7d59;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.curso-whatsapp-btn:hover { background: #e8f7f1; }
+.curso-whatsapp-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
