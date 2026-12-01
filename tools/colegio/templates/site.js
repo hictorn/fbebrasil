@@ -84,6 +84,22 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   })}
 
+  // Mesmo formulário do Contato, repetido no topo da home só no celular.
+  const fm=document.getElementById('contatoFormMobile');
+  if(fm){fm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const b=fm.querySelector('button[type="submit"]');
+    b.disabled=true;b.textContent='Enviando...';
+    emailjs.sendForm('service_n40ybhn','template_w4e1kod',fm).then(()=>{
+      fm.querySelector('.form-success').style.display='block';
+      fm.reset();b.disabled=false;b.textContent='Enviar';
+      setTimeout(()=>{fm.querySelector('.form-success').style.display='none'},5000);
+    }).catch(()=>{
+      alert('Não foi possível enviar sua mensagem. Tente novamente ou fale conosco pelo WhatsApp.');
+      b.disabled=false;b.textContent='Enviar';
+    });
+  })}
+
   // ═══ GALERIA DE FOTOS ═══
   const GAL_CATS={
     salas:{label:'Salas de aula',c1:'#2b3a72',c2:'#455a9e'},

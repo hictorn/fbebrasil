@@ -3,11 +3,17 @@
 <!-- ═══ BANNERS DA HOME ═══ -->
 <section class="home-banners" aria-label="Destaques do Colégio FBE">
   <div id="home-banner-slides">
-    <a class="banner" href="/colegio/admissao/">
-      <img src="banner-matriculas-2027.jpg" width="2048" height="853" alt="Matrículas abertas 2027 no Colégio FBE. Agende sua visita." fetchpriority="high">
+    <a class="banner banner--matriculas" href="/colegio/admissao/">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="/colegio/banner-matriculas-2027-mobile.webp">
+        <img src="/colegio/banner-matriculas-2027-desktop.webp" srcset="/colegio/banner-matriculas-2027-desktop.webp 2880w, /colegio/banner-matriculas-2027-desktop-2x.webp 5760w" sizes="100vw" width="2880" height="840" alt="Matrículas abertas 2027 no Colégio FBE. Agende sua visita." fetchpriority="high">
+      </picture>
     </a>
     <a class="banner banner--dependencia" href="/colegio/dependencia/" hidden>
-      <img src="banner-dependencia-2027.png" width="2048" height="853" alt="Programa de Dependência. O orgulho de ver seu filho seguir em frente. Conheça o programa.">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="/colegio/banner-dependencia-2027-mobile.webp">
+        <img src="/colegio/banner-dependencia-2027-desktop.webp" srcset="/colegio/banner-dependencia-2027-desktop.webp 2880w, /colegio/banner-dependencia-2027-desktop-2x.webp 5760w" sizes="100vw" width="2880" height="840" alt="Programa de Dependência. O orgulho de ver seu filho seguir em frente. Conheça o programa." loading="lazy">
+      </picture>
     </a>
   </div>
   <button class="home-banners__control home-banners__previous" type="button" aria-label="Banner anterior" aria-controls="home-banner-slides" hidden>
@@ -20,6 +26,25 @@
       <path d="m9 6 6 6-6 6"/>
     </svg>
   </button>
+</section>
+
+<!-- ═══ FORMULÁRIO NO TOPO, SÓ NO CELULAR (mesmo formulário do Contato) ═══ -->
+<section class="home-form-mobile" aria-labelledby="home-form-mobile-title">
+  <div class="container">
+    <div class="form-card">
+      <h2 id="home-form-mobile-title">Informações e Matrículas</h2>
+        <form id="contatoFormMobile">
+          <div class="form-row"><label>Nome Completo *</label><input type="text" name="nome" required placeholder="Seu nome"></div>
+          <div class="form-row"><label>Telefone / WhatsApp *</label><input type="tel" name="phone" required placeholder="(71) 99999-9999"></div>
+          <div class="form-row"><label>E-mail *</label><input type="email" name="email" required placeholder="seuemail@exemplo.com"></div>
+          <div class="form-row"><label>Segmento de interesse</label><select name="segmento"><option value="">Selecione</option><option>Ensino Fundamental II</option><option>Ensino Médio</option></select></div>
+          <div class="form-row"><label>Mensagem</label><textarea name="mensagem" placeholder="Sua mensagem"></textarea></div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:var(--text-light);margin-top:10px;cursor:pointer;line-height:1.4"><input type="checkbox" name="autorizacao" value="Sim" required style="margin-top:2px;flex-shrink:0">Autorizo o Colégio FBE a utilizar meus dados para contato.</label>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px">Enviar</button>
+          <div class="form-success">✅ Mensagem enviada! Entraremos em contato.</div>
+        </form>
+    </div>
+  </div>
 </section>
 
 <!-- ═══ SEJA FBE ═══ -->
