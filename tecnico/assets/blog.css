@@ -1,0 +1,43 @@
+.tecnico-blog { --red: #b8252f; --red-hover: #921f28; }
+.tecnico-blog .blog-skip { z-index: 3000; }
+.tecnico-blog .blog-feature-copy .blog-text-link:focus-visible { outline-color: white; }
+.tecnico-blog .blog-feature-image img { max-height: 440px; object-position: center 45%; }
+.tecnico-blog .blog-article-cover { object-position: center 45%; }
+.tecnico-blog .blog-card-image img { max-height: 290px; }
+.tecnico-blog .blog-card-image img[src$="/tecnico-em-eletrotecnica.jpg"] { object-position: center 29%; }
+.tecnico-blog .blog-card-image img[src$="/tecnico-em-eletromecanica.jpg"] { object-position: center 14%; }
+.tecnico-blog .blog-article-heading + .blog-article-layout { padding-top: 12px; }
+.tecnico-blog .blog-article-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(144px, 16vw, 200px);
+  align-items: start;
+  gap: 24px;
+}
+.tecnico-blog .blog-article-opening > div > :last-child { margin-bottom: 0; }
+.tecnico-blog .blog-article-illustration { margin: 0; }
+.tecnico-blog .blog-article-illustration .blog-article-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto;
+  border-radius: 8px;
+}
+.tecnico-blog .blog-article-illustration figcaption {
+  margin-top: 6px;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.tecnico-blog :is(#destaque, .blog-card) { scroll-margin-top: 110px; }
+.tecnico-blog .blog-prose h3 { margin: 24px 0 10px; font-size: 18px; }
+.tecnico-blog .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; padding-bottom: 40px; }
+.tecnico-blog .footer-col h2 { color: white; font-size: 16px; }
+.tecnico-blog .footer-col img { width: auto; max-height: 54px; background: white; border-radius: 6px; padding: 5px; }
+@media (max-width: 600px) {
+  .tecnico-blog .blog-article-opening { display: block; }
+  .tecnico-blog .blog-article-illustration { display: none; }
+  .tecnico-blog .footer-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.tecnico-blog) { scroll-behavior: auto; }
+}

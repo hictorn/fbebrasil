@@ -16,7 +16,7 @@
 <meta name="format-detection" content="address=no">
 <meta name="format-detection" content="email=no">
 <title>Curso Técnico em Eletrotécnica e Eletromecânica | FBE Técnico, Salvador BA</title>
-<meta name="description" content="Cursos técnicos em Eletrotécnica e Eletromecânica na FBE, em Salvador-BA. 1.600 horas, 13 meses, aulas noturnas, com saída intermediária e estágio obrigatório. Matriz curricular e investimento completos.">
+<meta name="description" content="Turmas 2027.1 abertas para os cursos técnicos em Eletrotécnica e Eletromecânica na FBE, em Salvador. Aulas noturnas com início em janeiro de 2027.">
 <link rel="canonical" href="https://www.fbebrasil.com.br/tecnico/cursos-tecnicos/">
 <meta name="theme-color" content="#091E42">
 <meta name="author" content="FBE Brasil">
@@ -25,10 +25,10 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://www.fbebrasil.com.br/tecnico/cursos-tecnicos/">
 <meta property="og:title" content="Curso Técnico em Eletrotécnica e Eletromecânica | FBE">
-<meta property="og:description" content="1.600 horas, 13 meses, aulas noturnas. Matriz curricular completa e investimento. Turma 2026 em Salvador, BA.">
+<meta property="og:description" content="Turmas 2027.1 abertas em Salvador. Início em janeiro de 2027, com aulas noturnas. Confira a matriz curricular e o investimento.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Curso Técnico em Eletrotécnica e Eletromecânica | FBE">
-<meta name="twitter:description" content="1.600 horas, 13 meses, aulas noturnas. Turma 2026 em Salvador, BA.">
+<meta name="twitter:description" content="Turmas 2027.1 abertas em Salvador. Início em janeiro de 2027, com aulas noturnas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -171,6 +171,7 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 .course-meta{ display: flex; gap: 18px; margin: 18px 0 22px; font-size: 13px; color: var(--text-light); flex-wrap: wrap; }
 .course-meta span{ display: flex; align-items: center; gap: 6px; }
 .course-card .btn{ width: 100%; }
+.course-card .js-open-tab{ align-self: center; margin-top: 12px; padding: 6px 0; text-decoration: underline; }
 
 /* ---------- Por que a FBE (features) ---------- */
 .features-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -206,14 +207,8 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 .stat-box .label{ font-size: 13px; text-transform: uppercase; letter-spacing: .05em; opacity: .85; color: #fff; }
 
 /* ---------- Investimento ---------- */
-.invest-card{ background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--white); border-radius: var(--radius); padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
-@media (max-width: 640px){ .invest-card{ grid-template-columns: 1fr; padding: 26px; } }
-.invest-chip{ display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 20px; font-size: 12px; margin-bottom: 14px; }
-.invest-card .price-tag{ font-family: var(--font-display); font-size: clamp(30px, 5vw, 40px); font-weight: 700; color: #CAFF39; line-height: 1.1; }
-.invest-card .price-tag small{ font-size: 15px; color: rgba(255,255,255,0.8); font-weight: 400; }
-.invest-list{ display: grid; gap: 10px; font-size: 14.5px; }
-.invest-list li{ display: flex; gap: 10px; align-items: flex-start; }
-.invest-list li::before{ content: "\2713"; color: #CAFF39; font-weight: 700; flex-shrink: 0; }
+.invest-card{ background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--white); border-radius: var(--radius); margin-top: 32px; padding: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; scroll-margin-top: 100px; }
+.invest-card h4{ color: var(--white); margin-bottom: 8px; }
 
 /* ---------- Accordion (FAQ) ---------- */
 .faq-item{ background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; padding: 0 22px; transition: box-shadow .2s ease, border-color .2s ease; }
@@ -285,8 +280,9 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
       <a href="#cursos">Nossos cursos</a>
       <a href="#por-que-fbe">Por que a FBE</a>
       <a href="#detalhes-cursos">Detalhes</a>
-      <a href="#investimento">Investimento</a>
+      <a href="#investimento" id="link-investimento">Investimento</a>
       <a href="#faq">FAQ</a>
+      <a href="/tecnico/blog/">Blog Técnico</a>
     </nav>
     <a href="/tecnico/#contato-home" class="btn btn-primary header-cta" data-ga="clique_inscreva_se_header">Inscreva-se</a>
     <button class="nav-toggle" aria-label="Abrir menu">☰</button>
@@ -297,12 +293,12 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 <section class="course-hero" id="topo">
   <div class="container">
     <div class="breadcrumb"><a href="/tecnico/">Início</a> › Cursos Técnicos</div>
-    <span class="course-badge-hero">Curso Técnico · 1.600 horas</span>
+    <span class="course-badge-hero">Turmas 2027.1 abertas</span>
     <h1>Técnico em Eletrotécnica e Eletromecânica</h1>
     <p class="lead">Mais de 120 mil profissionais qualificados e/ou requalificados nos últimos 20 anos. Formação técnica completa, com aulas noturnas, saída intermediária no meio do curso e estágio supervisionado obrigatório.</p>
     <div class="course-hero-tags">
       <span><em>🕑</em>Noturno, 18h30 às 22h</span>
-      <span><em>📅</em>Início 22/09/2026</span>
+      <span><em aria-hidden="true">📅</em>Início em janeiro de 2027</span>
       <span><em>⏱️</em>13 meses</span>
       <span><em>📍</em>Imbuí, Salvador BA</span>
     </div>
@@ -327,7 +323,8 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
           <span>⏱ 1.600h totais</span>
           <span>📅 13 meses</span>
         </div>
-        <a href="#detalhes-cursos" class="btn btn-dark-outline js-open-tab" data-tab="eletrotecnica" data-ga="clique_ver_matriz" data-ga-curso="Eletrotécnica">Ver matriz e investimento</a>
+        <a href="/tecnico/cursos-tecnicos/eletrotecnica/" class="btn btn-dark-outline">Conheça Eletrotécnica</a>
+        <a href="#detalhes-cursos" class="js-open-tab" data-tab="eletrotecnica" data-ga="clique_ver_matriz" data-ga-curso="Eletrotécnica">Ver matriz e investimento</a>
       </div>
 
       <div class="course-card">
@@ -338,7 +335,8 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
           <span>⏱ 1.600h totais</span>
           <span>📅 13 meses</span>
         </div>
-        <a href="#detalhes-cursos" class="btn btn-dark-outline js-open-tab" data-tab="eletromecanica" data-ga="clique_ver_matriz" data-ga-curso="Eletromecânica">Ver matriz e investimento</a>
+        <a href="/tecnico/cursos-tecnicos/eletromecanica/" class="btn btn-dark-outline">Conheça Eletromecânica</a>
+        <a href="#detalhes-cursos" class="js-open-tab" data-tab="eletromecanica" data-ga="clique_ver_matriz" data-ga-curso="Eletromecânica">Ver matriz e investimento</a>
       </div>
     </div>
   </div>
@@ -449,20 +447,12 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 
       <div class="matriz-total">TOTAL: 1.200 horas + 400h de estágio supervisionado</div>
 
-      <div class="invest-card" id="investimento" style="margin-top:32px">
+      <div class="invest-card" id="investimento">
         <div>
-          <span class="invest-chip">Investimento</span>
-          <div class="price-tag">R$ 399<small>/mês em 12x</small></div>
-          <p style="color:rgba(255,255,255,0.75); margin-top:8px; margin-bottom:6px">Desconto de pontualidade: vencimento dia 05, no boleto bancário.</p>
+          <h4>Investimento da turma 2027.1</h4>
+          <p>Consulte a secretaria sobre valores e condições de matrícula.</p>
         </div>
-        <div>
-          <ul class="invest-list">
-            <li>Taxa de matrícula: R$ 99</li>
-            <li>Valor de contrato: R$ 672,40</li>
-            <li>12x de R$ 399,00 no boleto bancário<br>(vencimento dia 05)</li>
-          </ul>
-          <a href="/tecnico/#contato-home" class="btn btn-primary" style="margin-top:20px" data-ga="clique_matricule_se">Matricule-se</a>
-        </div>
+        <a href="/tecnico/?interesse=eletrotecnica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletrotécnica">Inscreva-se</a>
       </div>
     </div>
 
@@ -529,20 +519,12 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
 
       <div class="matriz-total">TOTAL: 1.200 horas + 400h de estágio supervisionado</div>
 
-      <div class="invest-card" style="margin-top:32px">
+      <div class="invest-card" id="investimento-eletromecanica">
         <div>
-          <span class="invest-chip">Investimento</span>
-          <div class="price-tag">R$ 399<small>/mês em 12x</small></div>
-          <p style="color:rgba(255,255,255,0.75); margin-top:8px; margin-bottom:6px">Desconto de pontualidade: vencimento dia 05, no boleto bancário.</p>
+          <h4>Investimento da turma 2027.1</h4>
+          <p>Consulte a secretaria sobre valores e condições de matrícula.</p>
         </div>
-        <div>
-          <ul class="invest-list">
-            <li>Taxa de matrícula: R$ 99</li>
-            <li>Valor de contrato: R$ 672,40</li>
-            <li>12x de R$ 399,00 no boleto bancário<br>(vencimento dia 05)</li>
-          </ul>
-          <a href="/tecnico/#contato-home" class="btn btn-primary" style="margin-top:20px" data-ga="clique_matricule_se">Matricule-se</a>
-        </div>
+        <a href="/tecnico/?interesse=eletromecanica#contato-home" class="btn btn-primary" data-ga="clique_matricule_se" data-ga-curso="Eletromecânica">Inscreva-se</a>
       </div>
     </div>
 
@@ -567,7 +549,7 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
       </div>
       <div class="faq-item">
         <button class="faq-question">Quais os cursos técnicos disponíveis?</button>
-        <div class="faq-answer">Estão abertas as inscrições para os cursos técnicos em Eletrotécnica e Eletromecânica.</div>
+        <div class="faq-answer">As turmas 2027.1 de Eletrotécnica e Eletromecânica estão abertas para inscrições.</div>
       </div>
       <div class="faq-item">
         <button class="faq-question">O curso é presencial ou tem parte online?</button>
@@ -595,7 +577,7 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
       </div>
       <div class="faq-item">
         <button class="faq-question">Qual a data prevista para início das aulas?</button>
-        <div class="faq-answer">Os cursos técnicos em Eletrotécnica e Eletromecânica estão previstos para iniciar em 22 de setembro.</div>
+        <div class="faq-answer">O início das aulas de Eletrotécnica e Eletromecânica está previsto para janeiro de 2027.</div>
       </div>
     </div>
   </div>
@@ -640,7 +622,7 @@ section{ padding: 84px 0; scroll-margin-top: 100px; }
         <ul>
           <li><a href="/tecnico/">Nossos cursos</a></li>
           <li><a href="/tecnico/cursos-tecnicos/">Cursos técnicos</a></li>
-          <li><a href="/tecnico/eletricista-residencial-mulheres/">Cursos livres</a></li>
+          <li><a href="/tecnico/blog/">Blog Técnico</a></li>
           <li><a href="/tecnico/galeria/">Galeria</a></li>
           <li><a href="/tecnico/#contato-home">Contato</a></li>
         </ul>
@@ -696,13 +678,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Tabs de cursos (Eletrotécnica / Eletromecânica)
+  const courseTabs = document.querySelectorAll('.tab-btn');
+  const investmentLink = document.getElementById('link-investimento');
   function openTab(tabName) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    courseTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    investmentLink.href = tabName === 'eletromecanica' ? '#investimento-eletromecanica' : '#investimento';
   }
-  document.querySelectorAll('.tab-btn').forEach(btn => {
+  courseTabs.forEach(btn => {
     btn.addEventListener('click', () => openTab(btn.dataset.tab));
   });
+  const courseFromLink = new URLSearchParams(location.search).get('curso');
+  if (location.hash === '#investimento-eletromecanica') openTab('eletromecanica');
+  else if (Array.from(courseTabs).some(btn => btn.dataset.tab === courseFromLink)) openTab(courseFromLink);
   document.querySelectorAll('.js-open-tab').forEach(link => {
     link.addEventListener('click', () => openTab(link.dataset.tab));
   });
