@@ -187,3 +187,31 @@
   html:has(.tecnico-curso) { scroll-behavior: auto; }
   .tecnico-curso *, .tecnico-curso *::before, .tecnico-curso *::after { transition-duration: 0s; }
 }
+
+.curso-whatsapp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin: 28px 0;
+  padding: 18px 22px;
+  border-radius: var(--radius-sm);
+  background: #0a7d59;
+  color: var(--white);
+}
+
+.curso-whatsapp p { flex: 1 1 260px; margin: 0; color: var(--white); }
+
+.curso-whatsapp-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: var(--white);
+  color: #0a7d59;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.curso-whatsapp-btn:hover { background: #e8f7f1; }
+.curso-whatsapp-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
