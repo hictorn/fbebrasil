@@ -102,10 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggleCourse = () => {
       const on = formation.value === 'Graduação';
       if (courseRow) courseRow.style.display = on ? '' : 'none';
-      if (origin) { origin.required = on; if (!on) origin.value = ''; }
+      if (origin) { origin.required = on; if (!on && origin.value) { origin.value = ''; origin.dispatchEvent(new Event('change', { bubbles: true })); } }
       const pos = formation.value === 'Pós-graduação';
       if (posRow) posRow.style.display = pos ? '' : 'none';
-      if (posSelect) { posSelect.required = pos; if (!pos) posSelect.value = ''; }
+      if (posSelect) { posSelect.required = pos; if (!pos && posSelect.value) { posSelect.value = ''; posSelect.dispatchEvent(new Event('change', { bubbles: true })); } }
       if (context) context.hidden = true;
     };
     const courseName = graduationNames[new URLSearchParams(location.search).get('interesse')];
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         select.value = 'Graduação';
         select.dispatchEvent(new Event('change', { bubbles: true }));
         const courseSelect = document.querySelector('#hero-form [name="curso_origem"]');
-        if (courseSelect && Array.from(courseSelect.options).some(option => option.value === link.dataset.curso)) courseSelect.value = link.dataset.curso;
+        if (courseSelect && Array.from(courseSelect.options).some(option => option.value === link.dataset.curso)) { courseSelect.value = link.dataset.curso; courseSelect.dispatchEvent(new Event('change', { bubbles: true })); }
         try {
           if (link.classList.contains('sc-cta') && typeof gtag === 'function') gtag('event', 'clique_inscreva_se', { curso: link.dataset.curso });
         } catch (_) {}
@@ -182,10 +182,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 (function () {
   'use strict';
-  function enhanceFormationSelect() {
-    const select = document.getElementById('hf-formacao');
+  function enhanceFormationSelect(selectId, errorText) {
+    const select = document.getElementById(selectId);
     if (!select || select.classList.contains('formation-select-native')) return;
-    const label = document.querySelector('label[for="hf-formacao"]');
+    const label = document.querySelector('label[for="' + selectId + '"]');
     const wrapper = document.createElement('div');
     wrapper.className = 'formation-select';
     select.before(wrapper);
@@ -193,34 +193,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
-    trigger.id = 'hf-formacao-trigger';
+    trigger.id = selectId + '-trigger';
     trigger.className = 'formation-select-trigger';
     trigger.setAttribute('role', 'combobox');
     trigger.setAttribute('aria-haspopup', 'listbox');
-    trigger.setAttribute('aria-controls', 'hf-formacao-options');
+    trigger.setAttribute('aria-controls', selectId + '-options');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-required', String(select.required));
     const value = document.createElement('span');
-    value.id = 'hf-formacao-value';
+    value.id = selectId + '-value';
     value.className = 'formation-select-value';
     trigger.append(value);
     trigger.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>');
     if (label) {
-      label.id ||= 'hf-formacao-label';
+      label.id ||= selectId + '-label';
       label.htmlFor = trigger.id;
       trigger.setAttribute('aria-labelledby', label.id + ' ' + value.id);
     } else trigger.setAttribute('aria-label', 'Formação de interesse');
 
     const popup = document.createElement('div');
-    popup.id = 'hf-formacao-options';
+    popup.id = selectId + '-options';
     popup.className = 'formation-select-popup';
     popup.setAttribute('role', 'listbox');
     popup.setAttribute('aria-label', 'Formação de interesse');
     popup.hidden = true;
+    popup.style.maxHeight = '300px';
+    popup.style.overflowY = 'auto';
     const error = document.createElement('p');
-    error.id = 'hf-formacao-error';
+    error.id = selectId + '-error';
     error.className = 'formation-select-error';
-    error.textContent = 'Selecione a formação de interesse.';
+    error.textContent = errorText;
     error.hidden = true;
     error.setAttribute('aria-live', 'polite');
     wrapper.append(trigger, popup, error);
@@ -229,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const choices = Array.from(select.options).filter(option => option.value && !option.disabled);
     const options = choices.map((choice, index) => {
       const option = document.createElement('div');
-      option.id = 'hf-formacao-option-' + index;
+      option.id = selectId + '-option-' + index;
       option.className = 'formation-select-option';
       option.setAttribute('role', 'option');
       option.setAttribute('aria-selected', 'false');
@@ -249,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
       trigger.removeAttribute('aria-describedby');
     }
     function sync() {
-      value.textContent = select.selectedOptions[0]?.textContent || 'Selecione a formação';
+      value.textContent = select.value ? select.selectedOptions[0].textContent : select.options[0].textContent;
       value.classList.toggle('is-placeholder', !select.value);
       options.forEach((option, index) => option.setAttribute('aria-selected', String(choices[index].value === select.value)));
       trigger.disabled = select.disabled;
@@ -321,8 +323,13 @@ document.addEventListener('DOMContentLoaded', () => {
     select.setAttribute('aria-hidden', 'true');
     sync();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceFormationSelect, { once:true });
-  else enhanceFormationSelect();
+  function enhanceAll() {
+    enhanceFormationSelect('hf-formacao', 'Selecione a formação de interesse.');
+    enhanceFormationSelect('hf-curso-origem', 'Selecione o curso de graduação.');
+    enhanceFormationSelect('hf-curso-pos', 'Selecione a especialização.');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceAll, { once:true });
+  else enhanceAll();
 })();
 
 (function () {
