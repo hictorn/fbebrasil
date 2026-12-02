@@ -181,3 +181,11 @@
 .gx-salary b { display: block; font-family: var(--font-display); font-size: 24px; line-height: 1.25; color: var(--navy); margin: 2px 0; }
 .gx-salary div > span { display: block; font-size: 13px; color: var(--text-light); }
 @media (max-width: 640px) { .gx-salary { display: flex; padding: 18px; } .gx-salary b { font-size: 20px; } }
+
+/* Inscrição na página do curso */
+.gx-sign { display: grid; grid-template-columns: 1fr 460px; gap: 56px; align-items: center; }
+.gx-sign-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.gx-sign-list li { display: flex; flex-direction: column; background: var(--white); border-radius: 14px; padding: 16px 20px; border-left: 4px solid var(--acc); font-size: 14px; color: var(--text-light); }
+.gx-sign-list b { font-family: var(--font-display); font-size: 20px; color: var(--navy); }
+.gx-sign-card { max-width: none; width: 100%; }
+@media (max-width: 1000px) { .gx-sign { grid-template-columns: 1fr; gap: 32px; } }

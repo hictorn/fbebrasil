@@ -97,10 +97,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const origin = form.querySelector('[name="curso_origem"]');
     const context = document.getElementById('hf-curso-origem-text');
     const courseRow = document.getElementById('hf-curso-row');
+    const posRow = document.getElementById('hf-pos-row');
+    const posSelect = form.querySelector('[name="curso_pos"]');
     const toggleCourse = () => {
       const on = formation.value === 'Graduação';
       if (courseRow) courseRow.style.display = on ? '' : 'none';
       if (origin) { origin.required = on; if (!on) origin.value = ''; }
+      const pos = formation.value === 'Pós-graduação';
+      if (posRow) posRow.style.display = pos ? '' : 'none';
+      if (posSelect) { posSelect.required = pos; if (!pos) posSelect.value = ''; }
       if (context) context.hidden = true;
     };
     const courseName = graduationNames[new URLSearchParams(location.search).get('interesse')];
@@ -318,4 +323,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceFormationSelect, { once:true });
   else enhanceFormationSelect();
+})();
+
+(function () {
+  'use strict';
+  /* Páginas de curso com formulário próprio: os botões de inscrição levam ao formulário da página */
+  document.addEventListener('click', event => {
+    const form = document.getElementById('hero-form');
+    const link = event.target.closest && event.target.closest('.gx a[data-curso]');
+    if (!form || !link || !form.closest('.gx') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    try {
+      if (link.classList.contains('sc-cta') && typeof gtag === 'function') gtag('event', 'clique_inscreva_se', { curso: link.dataset.curso });
+    } catch (_) {}
+    const section = form.closest('section') || form;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => form.querySelector('[name="nome"]')?.focus({ preventScroll: true }), 600);
+  });
 })();
