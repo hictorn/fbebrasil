@@ -189,3 +189,7 @@
 .gx-sign-list b { font-family: var(--font-display); font-size: 20px; color: var(--navy); }
 .gx-sign-card { max-width: none; width: 100%; }
 @media (max-width: 1000px) { .gx-sign { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Evita palavra sozinha na última linha */
+.gx h1, .gx h2, .gx h3, .gx .gx-phase-when b { text-wrap: balance; }
+.gx p, .gx li { text-wrap: pretty; }
