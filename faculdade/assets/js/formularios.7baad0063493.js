@@ -36,13 +36,10 @@
       params.mensagem = String(values.mensagem || '').trim() || 'Não informada';
       const graduationCourses = ['Direito', 'Enfermagem', 'Odontologia', 'Psicologia', 'Administração', 'Engenharia Civil', 'Engenharia de Produção', 'Engenharia de Computação'];
       const origin = String(values.curso_origem || '').trim();
-      if (params.curso === 'Graduação' && graduationCourses.includes(origin)) {
-        params.mensagem = 'Curso de graduação de interesse: ' + origin + '\n\n' + params.mensagem;
-      }
       const posCourse = String(values.curso_pos || '').trim();
-      if (params.curso === 'Pós-graduação' && posCourse) {
-        params.mensagem = 'Especialização de interesse: ' + posCourse + '\n\n' + params.mensagem;
-      }
+      params.interesse = 'Não informado';
+      if (params.curso === 'Graduação' && graduationCourses.includes(origin)) params.interesse = origin;
+      if (params.curso === 'Pós-graduação' && posCourse) params.interesse = posCourse;
     }
     return {
       service_id: config.serviceId,
