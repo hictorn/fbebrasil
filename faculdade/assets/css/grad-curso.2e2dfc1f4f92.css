@@ -15,7 +15,7 @@
 .gx-sec--tint { background: var(--acc-tint); }
 .gx-kicker { display: inline-block; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--acc); margin-bottom: 14px; }
 .gx-title { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.15; color: var(--navy); margin: 0 0 14px; max-width: 760px; }
-.gx-intro { font-size: 17px; line-height: 1.7; color: var(--text-light); margin: 0 0 40px; max-width: 680px; }
+.gx-intro { font-size: 17px; line-height: 1.7; color: var(--text-light); margin: 0 0 40px; max-width: none; }
 
 /* Abertura */
 .gx-open { background: var(--acc-tint); padding: 28px 0 0; overflow: hidden; }
@@ -56,7 +56,7 @@
 .gx-phase-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin: 0 0 14px; }
 .gx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .gx-chips li { font-size: 13px; font-weight: 600; color: var(--acc); background: var(--acc-tint); border-radius: 999px; padding: 7px 13px; }
-.gx-phase-practice { margin: 26px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-light); padding-left: 14px; border-left: 3px solid var(--acc); }
+.gx-phase-body .gx-phase-practice { margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-light); padding-left: 14px; border-left: 3px solid var(--acc); }
 .gx-path-note { font-size: 13px; color: var(--text-light); margin: 18px 0 0; }
 
 /* Vida real (abas sem JavaScript) */
@@ -71,7 +71,7 @@
 .gx-panel ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
 .gx-panel li { list-style: disc; font-size: 15px; line-height: 1.6; color: var(--text); }
 .gx-panel li::marker { color: var(--acc); }
-.gx-panel-where { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-light); }
+.gx-panel > .gx-panel-where { margin: 22px 0 0; padding-top: 22px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-light); }
 .gx-panel-where b { color: var(--navy); }
 .gx-tabs > input:nth-of-type(1):checked ~ .gx-tablist label:nth-child(1),
 .gx-tabs > input:nth-of-type(2):checked ~ .gx-tablist label:nth-child(2),
