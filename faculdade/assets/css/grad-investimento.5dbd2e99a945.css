@@ -1,0 +1,15 @@
+#curso-investimento { scroll-margin-top: 96px; }
+.grad-invest { margin: 8px 0 40px; padding: clamp(22px, 4vw, 32px); width: fit-content; max-width: 100%; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.course-content .grad-invest h2 { margin: 0 0 18px; }
+.course-content .grad-invest .grad-invest-label { margin: 0; color: var(--text-light); font-size: 15px; }
+.course-content .grad-invest .grad-invest-old { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--text-light); font-size: 15px; }
+.grad-invest-old s { color: var(--text-light); }
+.grad-invest-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--red); color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+.course-content .grad-invest .grad-invest-value { margin: 4px 0 0; color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 7vw, 54px); line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.course-content .grad-invest .grad-invest-value .cur { font-size: .5em; margin-right: 4px; }
+.course-content .grad-invest .grad-invest-value .per { font-size: .32em; font-weight: 600; color: var(--text-light); margin-left: 4px; }
+.course-content .grad-invest .grad-invest-note { margin: 10px 0 0; color: var(--text-light); font-size: 14px; line-height: 1.6; }
+.grad-invest-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; min-height: 44px; padding: 10px 20px; border-radius: var(--radius-sm); background: var(--red); color: var(--white); font-weight: 700; text-decoration: none; }
+.grad-invest-cta:hover { background: var(--red-hover); }
+.sidebar-card .sc-price-old { margin-top: 4px; font-size: 13px; color: var(--text-light); }
+.sidebar-card .sc-price-value .per { font-size: 14px; font-weight: 600; color: var(--text-light); }
