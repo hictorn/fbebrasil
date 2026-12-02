@@ -94,8 +94,6 @@
 .gx-skills { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .gx-skills b { font-family: var(--font-display); color: var(--navy); font-size: 15px; margin-right: 4px; }
 .gx-skills span { font-size: 14px; color: var(--navy); background: var(--white); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; }
-.gx-salary { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-light); }
-.gx-salary b { color: var(--navy); }
 
 /* Economia */
 .gx-save { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -107,9 +105,12 @@
 .gx-bar--you > div span { background: var(--acc); }
 .gx-save-box { background: var(--acc-deep); color: var(--white); border-radius: 24px; padding: 36px; }
 .gx-save-box small { display: block; font-size: 14px; color: rgba(255,255,255,.72); }
-.gx-save-box strong { display: block; font-family: var(--font-display); font-size: clamp(40px, 6vw, 58px); line-height: 1.05; margin: 6px 0; }
+.gx-save-box strong { display: block; font-family: var(--font-display); font-size: clamp(34px, 4.6vw, 46px); line-height: 1.1; margin: 6px 0 4px; }
 .gx-save-box strong span { font-size: .35em; font-weight: 600; color: rgba(255,255,255,.72); }
-.gx-save-box p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.8); margin: 14px 0 24px; }
+.gx-save-box p { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.8); margin: 0; }
+.gx-save-box .gx-save-from s { color: rgba(255,255,255,.65); }
+.gx-save-box .gx-save-eco { margin: 18px 0 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); font-size: 14px; }
+.gx-save-box .gx-save-eco b { color: var(--white); }
 .gx-save-box .gx-btn--main { width: 100%; }
 .gx-save-note { font-size: 13px; line-height: 1.6; color: var(--text-light); margin: 22px 0 0; }
 
@@ -173,3 +174,10 @@
   .gx-save-box { padding: 28px 22px; }
 }
 .gx-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+.gx-salary { margin-top: 28px; display: inline-flex; align-items: center; gap: 18px; background: var(--white); border-radius: 16px; padding: 20px 26px 20px 20px; box-shadow: 0 6px 18px rgba(30,38,74,.06); }
+.gx-salary-ico { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; background: var(--acc); color: var(--white); display: flex; align-items: center; justify-content: center; }
+.gx-salary-ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gx-salary small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+.gx-salary b { display: block; font-family: var(--font-display); font-size: 24px; line-height: 1.25; color: var(--navy); margin: 2px 0; }
+.gx-salary div > span { display: block; font-size: 13px; color: var(--text-light); }
+@media (max-width: 640px) { .gx-salary { display: flex; padding: 18px; } .gx-salary b { font-size: 20px; } }
